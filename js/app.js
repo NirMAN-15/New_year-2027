@@ -189,9 +189,6 @@ const templateRow = document.getElementById('templateRow');
 const studioMoodSelect = document.getElementById('studioMoodSelect');
 const studioActivitySelect = document.getElementById('studioActivitySelect');
 const groupCountWrap = document.getElementById('groupCountWrap');
-const qrBaseUrlInput = document.getElementById('qrBaseUrlInput');
-const qrStatusBadge = document.getElementById('qrStatusBadge');
-const qrHostHint = document.getElementById('qrHostHint');
 const qrWishLink = document.getElementById('qrWishLink');
 const qrWishLinkText = document.getElementById('qrWishLinkText');
 const postPreviewCanvas = document.getElementById('postPreviewCanvas');
@@ -338,28 +335,6 @@ function updateCharCount() {
   charCount.textContent = `${messageInput.value.length} / 150`;
 }
 
-function updateQrHealthIndicator(url) {
-  const isLocal = /localhost|127\.0\.0\.1|file:/i.test(url);
-  if (isLocal) {
-    qrStatusBadge.textContent = 'Localhost URL';
-    qrStatusBadge.classList.add('is-warn');
-    qrHostHint.textContent = 'Phones cannot open localhost. Use your live site URL (e.g. https://vibesolution.tech/) or your PC LAN IP.';
-    qrHostHint.classList.add('is-warn');
-  } else if (url.length > 260) {
-    qrStatusBadge.textContent = 'Long message';
-    qrStatusBadge.classList.add('is-warn');
-    qrHostHint.textContent = 'Shorter text creates larger QR dots that scan faster on phones.';
-    qrHostHint.classList.remove('is-warn');
-  } else {
-    qrStatusBadge.textContent = 'Scan ready ✓';
-    qrStatusBadge.classList.remove('is-warn');
-    qrHostHint.textContent = isLocalOrFileHost()
-      ? 'Pointing to your live domain. Update above if your site uses a different URL.'
-      : 'Scanning opens this exact mountain celebration directly.';
-    qrHostHint.classList.remove('is-warn');
-  }
-}
-
 function syncStudioControls() {
   document.querySelectorAll('[data-relation]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.relation === studioState.relation);
@@ -367,7 +342,6 @@ function syncStudioControls() {
   recipientInput.value = studioState.recipient;
   senderInput.value = studioState.sender;
   messageInput.value = studioState.message;
-  qrBaseUrlInput.value = studioState.baseUrl;
   updateCharCount();
   studioMoodSelect.value = studioState.mood;
   studioActivitySelect.value = studioState.activity;
@@ -390,7 +364,6 @@ function syncStudioControls() {
 
 function renderPreviewNow() {
   const url = buildShareUrl(studioState);
-  updateQrHealthIndicator(url);
   if (qrWishLink) {
     qrWishLink.href = url;
     qrWishLink.title = url;
@@ -681,10 +654,6 @@ senderInput.addEventListener('input', () => { studioState.sender = senderInput.v
 messageInput.addEventListener('input', () => {
   studioState.message = messageInput.value;
   updateCharCount();
-  schedulePostPreview();
-});
-qrBaseUrlInput.addEventListener('input', () => {
-  studioState.baseUrl = qrBaseUrlInput.value;
   schedulePostPreview();
 });
 

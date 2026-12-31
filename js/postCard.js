@@ -398,11 +398,23 @@ export function renderWishPostCard(canvas, wish, shareUrl) {
   ctx.font = `italic 500 ${isSquare ? 26 : 30}px "Playfair Display", Georgia, serif`;
   ctx.fillText(`— ${wish.sender || 'With warm wishes'}`, W / 2, senderY);
 
-  // --- 7. QR Code Section (Heart-shaped for Lover, Clean Square for Family/Friends) ---
-  const qrBottomRoom = H - 64 - senderY;
+  // --- 7. QR Code Section (Heart-shaped for Lover, Clean Square for Family/Friends/General) ---
+  const displayLink = String(shareUrl || '').replace(/^https?:\/\//i, '');
+  const linkMaxW = W - 180;
+  const formatPostLink = (ctxRef, raw, fontPx) => {
+    ctxRef.font = `400 ${fontPx}px "JetBrains Mono", ui-monospace, monospace`;
+    if (ctxRef.measureText(raw).width <= linkMaxW) return raw;
+    let clipped = raw;
+    while (ctxRef.measureText(`${clipped}…`).width > linkMaxW && clipped.length > 16) {
+      clipped = clipped.slice(0, -1);
+    }
+    return `${clipped}…`;
+  };
+
+  const qrBottomRoom = H - 84 - senderY;
   if (wish.relation === 'lover') {
-    const qrSize = Math.min(isSquare ? 256 : 364, Math.max(208, qrBottomRoom - 34));
-    const qrCy = senderY + 22 + qrSize * 0.48;
+    const qrSize = Math.min(isSquare ? 242 : 346, Math.max(196, qrBottomRoom - 38));
+    const qrCy = senderY + 20 + qrSize * 0.48;
     renderHeartQR(ctx, shareUrl, W / 2, qrCy, qrSize, {
       primary: '#3f0517',
       secondary: '#881337',
@@ -411,13 +423,17 @@ export function renderWishPostCard(canvas, wish, shareUrl) {
       bg: '#ffffff',
       glow: 'rgba(251, 113, 133, 0.48)',
     });
-    ctx.fillStyle = 'rgba(241, 245, 249, 0.68)';
-    ctx.font = `500 ${isSquare ? 18 : 21}px "Outfit", system-ui, sans-serif`;
-    ctx.fillText(rm.qrLabel, W / 2, qrCy + qrSize * 0.5 + 14);
+    const capY = qrCy + qrSize * 0.5 + 10;
+    ctx.fillStyle = 'rgba(241, 245, 249, 0.7)';
+    ctx.font = `500 ${isSquare ? 17 : 20}px "Outfit", system-ui, sans-serif`;
+    ctx.fillText(rm.qrLabel, W / 2, capY);
+    ctx.fillStyle = `${rm.accent}dd`;
+    const linkFont = isSquare ? 13 : 15;
+    ctx.fillText(formatPostLink(ctx, displayLink, linkFont), W / 2, capY + (isSquare ? 22 : 26));
   } else {
-    const qrSize = Math.min(isSquare ? 222 : 296, Math.max(182, qrBottomRoom - 50));
+    const qrSize = Math.min(isSquare ? 208 : 280, Math.max(172, qrBottomRoom - 54));
     const qrX = (W - qrSize) / 2;
-    const qrY = senderY + (isSquare ? 20 : 30);
+    const qrY = senderY + (isSquare ? 18 : 28);
     renderSquareQR(ctx, shareUrl, qrX, qrY, qrSize, {
       dark: '#090e1c',
       accent: wish.relation === 'family' ? '#92400e' : wish.relation === 'general' ? '#047857' : '#0369a1',
@@ -425,16 +441,20 @@ export function renderWishPostCard(canvas, wish, shareUrl) {
       border: `${rm.accent}88`,
       radius: 22,
     });
-    ctx.fillStyle = 'rgba(241, 245, 249, 0.68)';
-    ctx.font = `500 ${isSquare ? 18 : 21}px "Outfit", system-ui, sans-serif`;
-    ctx.fillText(rm.qrLabel, W / 2, qrY + qrSize + 34);
+    const capY = qrY + qrSize + (isSquare ? 28 : 32);
+    ctx.fillStyle = 'rgba(241, 245, 249, 0.7)';
+    ctx.font = `500 ${isSquare ? 17 : 20}px "Outfit", system-ui, sans-serif`;
+    ctx.fillText(rm.qrLabel, W / 2, capY);
+    ctx.fillStyle = `${rm.accent}dd`;
+    const linkFont = isSquare ? 13 : 15;
+    ctx.fillText(formatPostLink(ctx, displayLink, linkFont), W / 2, capY + (isSquare ? 22 : 26));
   }
 
-  // --- 8. Subtle tiny vibesolution.tech attribution ---
-  ctx.fillStyle = 'rgba(226, 232, 240, 0.36)';
-  ctx.font = '400 17px "Outfit", system-ui, sans-serif';
+  // --- 8. Subtle vibesolution.tech attribution ---
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.48)';
+  ctx.font = '500 17px "Outfit", system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('vibesolution.tech', W / 2, H - 46);
+  ctx.fillText('vibesolution.tech', W / 2, H - 44);
 }
 
 export function renderStandaloneQRCanvas(wish, shareUrl) {
@@ -443,6 +463,16 @@ export function renderStandaloneQRCanvas(wish, shareUrl) {
   c.width = S;
   c.height = S;
   const ctx = c.getContext('2d');
+  const displayLink = String(shareUrl || '').replace(/^https?:\/\//i, '');
+  const fitLink = (raw) => {
+    ctx.font = '400 18px "JetBrains Mono", ui-monospace, monospace';
+    if (ctx.measureText(raw).width <= S - 120) return raw;
+    let clipped = raw;
+    while (ctx.measureText(`${clipped}…`).width > S - 120 && clipped.length > 16) {
+      clipped = clipped.slice(0, -1);
+    }
+    return `${clipped}…`;
+  };
 
   if (wish.relation === 'lover') {
     const bg = ctx.createRadialGradient(S / 2, S / 2, 120, S / 2, S / 2, S * 0.72);
@@ -451,7 +481,7 @@ export function renderStandaloneQRCanvas(wish, shareUrl) {
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, S, S);
 
-    renderHeartQR(ctx, shareUrl, S / 2, S / 2 - 22, 760, {
+    renderHeartQR(ctx, shareUrl, S / 2, S / 2 - 28, 740, {
       primary: '#3f0517',
       secondary: '#881337',
       decorA: '#fecdd3',
@@ -463,17 +493,20 @@ export function renderStandaloneQRCanvas(wish, shareUrl) {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#fff1f2';
     ctx.font = '600 36px "Playfair Display", Georgia, serif';
-    ctx.fillText(`For ${wish.recipient || 'My Love'} · 2027`, S / 2, 912);
-    ctx.fillStyle = 'rgba(255, 241, 242, 0.42)';
-    ctx.font = '400 20px "Outfit", system-ui, sans-serif';
-    ctx.fillText('vibesolution.tech', S / 2, 964);
+    ctx.fillText(`For ${wish.recipient || 'My Love'} · 2027`, S / 2, 896);
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.88)';
+    ctx.fillText(fitLink(displayLink), S / 2, 936);
+    ctx.fillStyle = 'rgba(255, 241, 242, 0.48)';
+    ctx.font = '500 19px "Outfit", system-ui, sans-serif';
+    ctx.fillText('vibesolution.tech', S / 2, 976);
   } else {
     const isFam = wish.relation === 'family';
     const isGen = wish.relation === 'general';
+    const linkCol = isFam ? 'rgba(251, 191, 36, 0.88)' : isGen ? 'rgba(52, 211, 153, 0.88)' : 'rgba(56, 189, 248, 0.88)';
     ctx.fillStyle = isFam ? '#121526' : isGen ? '#071b1c' : '#081226';
     ctx.fillRect(0, 0, S, S);
 
-    renderSquareQR(ctx, shareUrl, 172, 136, 680, {
+    renderSquareQR(ctx, shareUrl, 178, 124, 668, {
       dark: '#090e1c',
       accent: isFam ? '#92400e' : isGen ? '#047857' : '#0369a1',
       bg: '#ffffff',
@@ -484,10 +517,12 @@ export function renderStandaloneQRCanvas(wish, shareUrl) {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#f8fafc';
     ctx.font = '600 36px "Playfair Display", Georgia, serif';
-    ctx.fillText(`For ${wish.recipient || 'You'} · 2027`, S / 2, 876);
-    ctx.fillStyle = 'rgba(248, 250, 252, 0.4)';
-    ctx.font = '400 20px "Outfit", system-ui, sans-serif';
-    ctx.fillText('vibesolution.tech', S / 2, 938);
+    ctx.fillText(`For ${wish.recipient || 'You'} · 2027`, S / 2, 868);
+    ctx.fillStyle = linkCol;
+    ctx.fillText(fitLink(displayLink), S / 2, 912);
+    ctx.fillStyle = 'rgba(248, 250, 252, 0.48)';
+    ctx.font = '500 19px "Outfit", system-ui, sans-serif';
+    ctx.fillText('vibesolution.tech', S / 2, 956);
   }
   return c;
 }
