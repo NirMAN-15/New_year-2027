@@ -8,7 +8,7 @@ Interactive New Year 2027 mountain fireworks celebration with clean animated cha
 - **3 · 2 · 1 · HAPPY NEW YEAR 2027 Show** — Particle sky firework digits and greeting text triggered automatically at midnight or anytime from the side drawer (or press `C`).
 - **Custom Wish Studio & Scannable QR Posts** — Download `4:5` or `1:1` PNG posts or standalone QR codes:
   - **Lover**: Scannable **Heart-shaped QR code** with couple & heart fireworks.
-  - **Family & Friend**: Clean high-contrast **classic QR code**.
+  - **Family, Friend & General**: Clean high-contrast **classic QR code**.
 
 ## Run Locally
 ```bash
@@ -17,4 +17,4 @@ node server.js
 Then open `http://localhost:3000/` (the console also prints your LAN URL for testing QR scans from your phone).
 
 ## Crafted by
-[vibesloution.tech](https://vibesloution.tech)
+[vibesolution.tech](https://vibesolution.tech)

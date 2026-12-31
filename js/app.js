@@ -26,12 +26,17 @@ const WISH_TEMPLATES = {
     'Glad to step into 2027 with a friend like you. Here is to epic adventures!',
     'Bigger dreams, fewer worries, brighter skies ahead. Happy New Year 2027!',
   ],
+  general: [
+    'Wishing you peace, good health, and bright new beginnings throughout 2027!',
+    'May the year 2027 bring fresh opportunities, warm moments, and lasting joy.',
+    'Happy New Year 2027! Here is to hope, growth, and brighter days ahead.',
+  ],
 };
 
 const SHORT_MOOD = { midnight: 'm', aurora: 'a', rose: 'r', golden: 'g' };
 const LONG_MOOD = { m: 'midnight', a: 'aurora', r: 'rose', g: 'golden' };
-const SHORT_REL = { lover: 'l', family: 'f', friend: 'r' };
-const LONG_REL = { l: 'lover', f: 'family', r: 'friend' };
+const SHORT_REL = { lover: 'l', family: 'f', friend: 'r', general: 'g' };
+const LONG_REL = { l: 'lover', f: 'family', r: 'friend', g: 'general' };
 
 /* ---------- Smart Base URL Helper (fixes localhost QR phone scan issue!) ---------- */
 function isLocalOrFileHost() {
@@ -46,7 +51,7 @@ function isLocalOrFileHost() {
 
 function getDefaultBaseUrl() {
   if (isLocalOrFileHost()) {
-    return 'https://vibesloution.tech/';
+    return 'https://vibesolution.tech/';
   }
   const clean = window.location.href.split('#')[0].split('?')[0];
   return clean;
@@ -284,7 +289,10 @@ function showReceivedWish(wish) {
     viewerBadge.textContent = '♥ Love Wish · 2027';
     reopenWishIcon.textContent = '♥';
   } else if (wish.relation === 'family') {
-    viewerBadge.textContent = '✦ Family Wish · 2027';
+    viewerBadge.textContent = '⌂ Family Wish · 2027';
+    reopenWishIcon.textContent = '⌂';
+  } else if (wish.relation === 'general') {
+    viewerBadge.textContent = '✦ New Year Wish · 2027';
     reopenWishIcon.textContent = '✦';
   } else {
     viewerBadge.textContent = '★ Friend Wish · 2027';
@@ -333,7 +341,7 @@ function updateQrHealthIndicator(url) {
   if (isLocal) {
     qrStatusBadge.textContent = 'Localhost URL';
     qrStatusBadge.classList.add('is-warn');
-    qrHostHint.textContent = 'Phones cannot open localhost. Use your live site URL (e.g. https://vibesloution.tech/) or your PC LAN IP.';
+    qrHostHint.textContent = 'Phones cannot open localhost. Use your live site URL (e.g. https://vibesolution.tech/) or your PC LAN IP.';
     qrHostHint.classList.add('is-warn');
   } else if (url.length > 260) {
     qrStatusBadge.textContent = 'Long message';
@@ -409,6 +417,13 @@ function applyRelationPreset(relation) {
     studioState.outfit = 'gold';
     studioState.activity = 'sparkler';
     studioState.groupCount = 4;
+  } else if (relation === 'general') {
+    studioState.recipient = 'Everyone';
+    studioState.sender = 'Warm Wishes';
+    studioState.mood = 'midnight';
+    studioState.outfit = 'emerald';
+    studioState.activity = 'lantern';
+    studioState.groupCount = 3;
   } else {
     studioState.recipient = 'Bestie';
     studioState.sender = 'Your Crew';

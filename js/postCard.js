@@ -2,7 +2,7 @@
    High-Resolution Downloadable Greeting Post Card & Standalone QR PNG
    Features mountain fireworks, matching characters looking up, custom wish
    message, Heart-shaped QR (Lover) / Classic QR (Family & Friends),
-   and subtle vibesloution.tech mark
+   and subtle vibesolution.tech mark
    ===================================================================== */
 
 import { SKY_MOODS } from './scene.js';
@@ -155,6 +155,13 @@ export function renderWishPostCard(canvas, wish, shareUrl) {
       qrLabel: 'Scan to celebrate on the ridge',
       badge: '★ FOR A GREAT FRIEND',
     },
+    general: {
+      eyebrow: 'HAPPY NEW YEAR 2027',
+      accent: '#34d399',
+      secondary: '#fde68a',
+      qrLabel: 'Scan to watch the 2027 mountain fireworks',
+      badge: '✦ SEASON WISHES',
+    },
   };
   const rm = relationMeta[wish.relation] || relationMeta.lover;
 
@@ -224,6 +231,10 @@ export function renderWishPostCard(canvas, wish, shareUrl) {
     drawStaticFirework(ctx, W * 0.5, skyCenterY - 8, 128, '#fbbf24', '#ffffff', false);
     drawStaticFirework(ctx, W * 0.22, skyCenterY + 26, 80, '#fde68a', '#fb923c', false);
     drawStaticFirework(ctx, W * 0.79, skyCenterY + 30, 74, '#f59e0b', '#e0f2fe', false);
+  } else if (wish.relation === 'general') {
+    drawStaticFirework(ctx, W * 0.5, skyCenterY - 8, 126, '#34d399', '#fef08a', false);
+    drawStaticFirework(ctx, W * 0.21, skyCenterY + 30, 78, '#fbbf24', '#d1fae5', false);
+    drawStaticFirework(ctx, W * 0.79, skyCenterY + 32, 78, '#38bdf8', '#fde68a', false);
   } else {
     drawStaticFirework(ctx, W * 0.5, skyCenterY - 8, 124, '#38bdf8', '#fde68a', false);
     drawStaticFirework(ctx, W * 0.2, skyCenterY + 30, 78, '#a78bfa', '#ffffff', false);
@@ -409,7 +420,7 @@ export function renderWishPostCard(canvas, wish, shareUrl) {
     const qrY = senderY + (isSquare ? 20 : 30);
     renderSquareQR(ctx, shareUrl, qrX, qrY, qrSize, {
       dark: '#090e1c',
-      accent: wish.relation === 'family' ? '#92400e' : '#0369a1',
+      accent: wish.relation === 'family' ? '#92400e' : wish.relation === 'general' ? '#047857' : '#0369a1',
       bg: '#ffffff',
       border: `${rm.accent}88`,
       radius: 22,
@@ -419,11 +430,11 @@ export function renderWishPostCard(canvas, wish, shareUrl) {
     ctx.fillText(rm.qrLabel, W / 2, qrY + qrSize + 34);
   }
 
-  // --- 8. Subtle tiny vibesloution.tech attribution ---
+  // --- 8. Subtle tiny vibesolution.tech attribution ---
   ctx.fillStyle = 'rgba(226, 232, 240, 0.36)';
   ctx.font = '400 17px "Outfit", system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('vibesloution.tech', W / 2, H - 46);
+  ctx.fillText('vibesolution.tech', W / 2, H - 46);
 }
 
 export function renderStandaloneQRCanvas(wish, shareUrl) {
@@ -455,17 +466,18 @@ export function renderStandaloneQRCanvas(wish, shareUrl) {
     ctx.fillText(`For ${wish.recipient || 'My Love'} · 2027`, S / 2, 912);
     ctx.fillStyle = 'rgba(255, 241, 242, 0.42)';
     ctx.font = '400 20px "Outfit", system-ui, sans-serif';
-    ctx.fillText('vibesloution.tech', S / 2, 964);
+    ctx.fillText('vibesolution.tech', S / 2, 964);
   } else {
     const isFam = wish.relation === 'family';
-    ctx.fillStyle = isFam ? '#121526' : '#081226';
+    const isGen = wish.relation === 'general';
+    ctx.fillStyle = isFam ? '#121526' : isGen ? '#071b1c' : '#081226';
     ctx.fillRect(0, 0, S, S);
 
     renderSquareQR(ctx, shareUrl, 172, 136, 680, {
       dark: '#090e1c',
-      accent: isFam ? '#92400e' : '#0369a1',
+      accent: isFam ? '#92400e' : isGen ? '#047857' : '#0369a1',
       bg: '#ffffff',
-      border: isFam ? '#fbbf24' : '#38bdf8',
+      border: isFam ? '#fbbf24' : isGen ? '#34d399' : '#38bdf8',
       radius: 36,
     });
 
@@ -475,7 +487,7 @@ export function renderStandaloneQRCanvas(wish, shareUrl) {
     ctx.fillText(`For ${wish.recipient || 'You'} · 2027`, S / 2, 876);
     ctx.fillStyle = 'rgba(248, 250, 252, 0.4)';
     ctx.font = '400 20px "Outfit", system-ui, sans-serif';
-    ctx.fillText('vibesloution.tech', S / 2, 938);
+    ctx.fillText('vibesolution.tech', S / 2, 938);
   }
   return c;
 }
