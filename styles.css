@@ -860,6 +860,40 @@ body.zen-mode .move-hint {
 
 #postPreviewCanvas { display: block; width: 100%; height: auto; }
 
+.qr-wish-link {
+  width: 100%;
+  max-width: 344px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.qr-wish-link:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.qr-wish-link svg { flex-shrink: 0; opacity: 0.8; }
+
+.qr-wish-link span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .preview-actions {
   width: 100%;
   max-width: 344px;
@@ -914,7 +948,7 @@ body.zen-mode .move-hint {
 
 @media (max-width: 820px) {
   .studio-body { grid-template-columns: 1fr; padding: 16px; }
-  .preview-frame, .preview-actions { max-width: 100%; }
+  .preview-frame, .preview-actions, .qr-wish-link { max-width: 100%; }
   .studio-header, .studio-footer { padding-left: 16px; padding-right: 16px; }
 }
 

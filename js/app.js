@@ -192,6 +192,8 @@ const groupCountWrap = document.getElementById('groupCountWrap');
 const qrBaseUrlInput = document.getElementById('qrBaseUrlInput');
 const qrStatusBadge = document.getElementById('qrStatusBadge');
 const qrHostHint = document.getElementById('qrHostHint');
+const qrWishLink = document.getElementById('qrWishLink');
+const qrWishLinkText = document.getElementById('qrWishLinkText');
 const postPreviewCanvas = document.getElementById('postPreviewCanvas');
 const downloadPostBtn = document.getElementById('downloadPostBtn');
 const downloadQrBtn = document.getElementById('downloadQrBtn');
@@ -389,6 +391,13 @@ function syncStudioControls() {
 function renderPreviewNow() {
   const url = buildShareUrl(studioState);
   updateQrHealthIndicator(url);
+  if (qrWishLink) {
+    qrWishLink.href = url;
+    qrWishLink.title = url;
+  }
+  if (qrWishLinkText) {
+    qrWishLinkText.textContent = url.replace(/^https?:\/\//, '');
+  }
   renderWishPostCard(postPreviewCanvas, studioState, url);
 }
 
