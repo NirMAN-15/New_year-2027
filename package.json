@@ -1,0 +1,12 @@
+{
+  "name": "peaklight-2027-wish",
+  "version": "1.0.0",
+  "description": "New Year 2027 mountain fireworks celebration & scannable QR wish studio",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

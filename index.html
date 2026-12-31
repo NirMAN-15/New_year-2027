@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080c1c" />
+  <title>Happy New Year 2027 — Mountain Fireworks & Wish Studio</title>
+  <meta name="description" content="Celebrate New Year 2027 above the mountains with smooth fireworks, interactive characters, floating sky lanterns, and scannable QR wish posts for lovers, friends, and family." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mood="midnight">
+  <div id="app" class="app-shell">
+    <!-- Full-viewport Interactive Mountain & Fireworks Stage -->
+    <canvas id="sceneCanvas" aria-label="Interactive New Year 2027 mountain fireworks celebration scene"></canvas>
+
+    <!-- Ultra-Clean Minimal Top HUD (keeps 97% of the mountain view pure!) -->
+    <header class="hud-top">
+      <div class="brand-cluster">
+        <button id="homeResetBtn" class="brand-mark" type="button" title="Reset view">
+          <span class="brand-spark" aria-hidden="true">✦</span>
+          <strong class="brand-year">2027</strong>
+        </button>
+
+        <div id="countdownPill" class="countdown-pill" aria-live="polite">
+          <span class="countdown-time" id="countdownTime">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="openStudioBtn" class="btn-primary btn-glow" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+          </svg>
+          <span>Create Wish</span>
+        </button>
+
+        <button id="sideToggleBtn" class="icon-btn" type="button" title="Adjustments" aria-expanded="false" aria-controls="adjustDrawer" aria-label="Open scene adjustments panel">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <circle cx="9" cy="7" r="2" fill="currentColor" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <circle cx="15" cy="12" r="2" fill="currentColor" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+            <circle cx="10" cy="17" r="2" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Side Adjustments Drawer (Hidden by default for pure visuals!) -->
+    <div id="drawerScrim" class="drawer-scrim" hidden></div>
+    <aside id="adjustDrawer" class="side-drawer" aria-label="Scene adjustments" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-eyebrow">Adjustments</span>
+          <h2>Scene &amp; Controls</h2>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn icon-sm" type="button" aria-label="Close adjustments">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <p class="drawer-tip">Tap the sky to launch fireworks · Tap the mountain ridge to walk.</p>
+
+        <section class="drawer-section">
+          <span class="popover-title">Character Activity</span>
+          <div class="chip-grid chip-grid-3">
+            <button class="panel-chip is-active" type="button" data-activity="stargaze">Watch</button>
+            <button class="panel-chip" type="button" data-activity="sparkler">Sparkler</button>
+            <button class="panel-chip" type="button" data-activity="lantern">Lantern</button>
+            <button class="panel-chip" type="button" data-activity="cheer">Cheer</button>
+            <button class="panel-chip" type="button" data-activity="toast">Toast</button>
+            <button id="walkToggleBtn" class="panel-chip" type="button">Stroll</button>
+          </div>
+        </section>
+
+        <section class="drawer-section">
+          <span class="popover-title">Characters</span>
+          <div class="seg-control seg-full" role="group" aria-label="Choose characters">
+            <button type="button" data-cast="couple">Couple</button>
+            <button type="button" class="is-active" data-cast="friends">Friends</button>
+            <button type="button" data-cast="family">Family</button>
+          </div>
+        </section>
+
+        <section class="drawer-section">
+          <span class="popover-title">Sky Mood</span>
+          <div class="mood-grid">
+            <button type="button" class="mood-chip is-active" data-set-mood="midnight">
+              <span class="swatch swatch-midnight"></span>Midnight
+            </button>
+            <button type="button" class="mood-chip" data-set-mood="aurora">
+              <span class="swatch swatch-aurora"></span>Aurora
+            </button>
+            <button type="button" class="mood-chip" data-set-mood="rose">
+              <span class="swatch swatch-rose"></span>Rose Sky
+            </button>
+            <button type="button" class="mood-chip" data-set-mood="golden">
+              <span class="swatch swatch-golden"></span>Dawn Gold
+            </button>
+          </div>
+        </section>
+
+        <section class="drawer-section">
+          <span class="popover-title">Fireworks Flow</span>
+          <div class="seg-control seg-full" role="radiogroup" aria-label="Fireworks intensity">
+            <button type="button" data-set-intensity="calm">Calm</button>
+            <button type="button" class="is-active" data-set-intensity="festive">Festive</button>
+            <button type="button" data-set-intensity="finale">Intense</button>
+          </div>
+          <button id="countdownShowBtn" class="btn-primary btn-sm btn-block" type="button">
+            3 · 2 · 1 New Year Show
+          </button>
+          <button id="finaleBtn" class="btn-secondary btn-sm btn-block" type="button">
+            Grand Finale
+          </button>
+        </section>
+
+        <section class="drawer-section">
+          <span class="popover-title">Display &amp; Audio</span>
+          <div class="drawer-row">
+            <button id="soundToggleBtn" class="panel-chip flex-1" type="button" aria-pressed="false">
+              Sound: Off
+            </button>
+            <button id="zenToggleBtn" class="panel-chip flex-1" type="button" aria-pressed="false">
+              Clean View
+            </button>
+          </div>
+        </section>
+
+        <section class="drawer-section">
+          <span class="popover-title">Preview Wish Demos</span>
+          <div class="chip-grid chip-grid-3">
+            <button type="button" class="panel-chip" data-sample="lover">♥ Lover</button>
+            <button type="button" class="panel-chip" data-sample="family">✦ Family</button>
+            <button type="button" class="panel-chip" data-sample="friend">★ Friend</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="drawer-footer">
+        <span>vibesloution.tech</span>
+      </div>
+    </aside>
+
+    <!-- Floating Exit Clean View Button -->
+    <button id="exitZenBtn" class="exit-zen-btn" type="button" aria-label="Show controls">
+      Show Controls
+    </button>
+
+    <!-- Ultra-compact character move instruction (fades smoothly after first move) -->
+    <div id="moveHint" class="move-hint" role="status" aria-live="polite">
+      Tap sky: firework · Tap ridge: walk
+    </div>
+
+    <!-- Subtle sky countdown echo synced with firework digits (3 -> 2 -> 1) -->
+    <div id="countdownFlash" class="countdown-flash" aria-hidden="true" hidden></div>
+
+    <!-- Subtle tiny bottom-right credit -->
+    <a class="micro-credit" href="https://vibesloution.tech" target="_blank" rel="noopener noreferrer">
+      vibesloution.tech
+    </a>
+
+    <!-- Midnight / New Year Celebration Banner -->
+    <div id="celebrationBanner" class="celebration-banner" hidden>
+      <p class="banner-eyebrow">Welcome to</p>
+      <h1 class="banner-year">2027</h1>
+      <p class="banner-sub">Happy New Year 2027 · May your year shine bright</p>
+      <div class="banner-actions">
+        <button id="bannerReplayBtn" class="btn-secondary btn-sm" type="button">Replay 3-2-1</button>
+        <button id="bannerCreateBtn" class="btn-primary btn-sm" type="button">Send a Wish</button>
+        <button id="bannerCloseBtn" class="btn-ghost btn-sm" type="button">Close</button>
+      </div>
+    </div>
+
+    <!-- Shared Wish Receiver Card (shown automatically when opened via QR / Wish URL) -->
+    <aside id="wishViewer" class="wish-viewer" hidden aria-label="Personal New Year 2027 wish">
+      <button id="wishViewerClose" class="viewer-close" type="button" aria-label="Minimize wish card">×</button>
+      <div class="viewer-badge" id="viewerBadge">New Year 2027 Wish</div>
+      <h1 class="viewer-title">For <span id="viewerRecipient">Someone Special</span></h1>
+      <p class="viewer-message" id="viewerMessage"></p>
+      <p class="viewer-sender">— <span id="viewerSender">With love</span></p>
+      <div class="viewer-actions">
+        <button id="viewerLanternBtn" class="btn-primary btn-sm" type="button">Release Lantern</button>
+        <button id="viewerFinaleBtn" class="btn-secondary btn-sm" type="button">Celebrate</button>
+        <button id="viewerOwnWishBtn" class="btn-ghost btn-sm" type="button">Create Yours</button>
+      </div>
+    </aside>
+
+    <!-- Minimized Wish Re-open Chip -->
+    <button id="reopenWishBtn" class="reopen-wish-btn" type="button" hidden>
+      <span id="reopenWishIcon">✦</span>
+      <span id="reopenWishLabel">Read Wish</span>
+    </button>
+  </div>
+
+  <!-- Wish Studio Modal Dialog -->
+  <dialog id="wishStudioDialog" class="studio-dialog" aria-labelledby="studioHeading">
+    <div class="studio-shell">
+      <div class="studio-header">
+        <div>
+          <p class="studio-eyebrow">New Year 2027 Studio</p>
+          <h2 id="studioHeading">Create a Wish &amp; QR Post</h2>
+        </div>
+        <button id="closeStudioBtn" class="icon-btn icon-sm" type="button" aria-label="Close Wish Studio">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="studio-body">
+        <!-- Form Column -->
+        <form id="wishForm" class="studio-form" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label">Who is this wish for?</label>
+            <div class="relation-grid" role="radiogroup" aria-label="Relationship type">
+              <button type="button" class="relation-card is-active" data-relation="lover">
+                <span class="relation-icon" aria-hidden="true">♥</span>
+                <strong>Lover</strong>
+                <small>Heart QR</small>
+              </button>
+              <button type="button" class="relation-card" data-relation="family">
+                <span class="relation-icon" aria-hidden="true">⌂</span>
+                <strong>Family</strong>
+                <small>Classic QR</small>
+              </button>
+              <button type="button" class="relation-card" data-relation="friend">
+                <span class="relation-icon" aria-hidden="true">★</span>
+                <strong>Friend</strong>
+                <small>Classic QR</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="recipientInput">Recipient Name</label>
+              <input id="recipientInput" class="text-input" type="text" maxlength="28" placeholder="e.g. Nethmi" value="My Love" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="senderInput">From</label>
+              <input id="senderInput" class="text-input" type="text" maxlength="28" placeholder="e.g. Kasun" value="Always Yours" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label class="field-label" for="messageInput">Your 2027 Wish</label>
+              <span id="charCount" class="char-count">0 / 150</span>
+            </div>
+            <textarea id="messageInput" class="text-area" rows="3" maxlength="150" placeholder="Write something warm and unforgettable for 2027..."></textarea>
+            <div class="template-row" id="templateRow" aria-label="Quick wish ideas"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="studioMoodSelect">Mountain Sky</label>
+              <select id="studioMoodSelect" class="select-input">
+                <option value="rose">Rose Starlight</option>
+                <option value="midnight">Midnight Alpine</option>
+                <option value="aurora">Aurora Borealis</option>
+                <option value="golden">Dawn Gold</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="studioActivitySelect">Character Moment</label>
+              <select id="studioActivitySelect" class="select-input">
+                <option value="lantern">Sky Lantern</option>
+                <option value="sparkler">Sparkler Glow</option>
+                <option value="stargaze">Watching Sky</option>
+                <option value="cheer">Cheer &amp; Jump</option>
+                <option value="toast">Midnight Toast</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Post Format</label>
+              <div class="seg-control seg-full">
+                <button type="button" class="is-active" data-post-format="portrait">4:5 Post</button>
+                <button type="button" data-post-format="square">1:1 Card</button>
+              </div>
+            </div>
+            <div class="field-group" id="groupCountWrap">
+              <label class="field-label">Characters</label>
+              <div class="seg-control seg-full">
+                <button type="button" data-group-count="2">2</button>
+                <button type="button" class="is-active" data-group-count="3">3</button>
+                <button type="button" data-group-count="4">4</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Scarf / Accent Color</label>
+            <div class="accent-row" role="radiogroup" aria-label="Character accent palette">
+              <button type="button" class="accent-dot is-active" data-outfit="rose" style="--dot:#fb7185" title="Rose"></button>
+              <button type="button" class="accent-dot" data-outfit="gold" style="--dot:#fbbf24" title="Gold"></button>
+              <button type="button" class="accent-dot" data-outfit="cyan" style="--dot:#38bdf8" title="Sky"></button>
+              <button type="button" class="accent-dot" data-outfit="emerald" style="--dot:#34d399" title="Emerald"></button>
+              <button type="button" class="accent-dot" data-outfit="violet" style="--dot:#a78bfa" title="Violet"></button>
+            </div>
+          </div>
+
+          <!-- Smart QR Target URL (ensures phone scans open the exact wish!) -->
+          <div class="field-group">
+            <div class="label-row">
+              <label class="field-label" for="qrBaseUrlInput">QR Target Site URL</label>
+              <span id="qrStatusBadge" class="qr-status">Scan ready</span>
+            </div>
+            <input id="qrBaseUrlInput" class="text-input text-mono" type="url" placeholder="https://vibesloution.tech/" spellcheck="false" />
+            <small id="qrHostHint" class="field-hint"></small>
+          </div>
+        </form>
+
+        <!-- Live Preview Column -->
+        <div class="studio-preview-col">
+          <div class="preview-frame">
+            <canvas id="postPreviewCanvas" width="1080" height="1350" aria-label="Live preview of your downloadable New Year 2027 wish post with QR code"></canvas>
+          </div>
+
+          <div class="preview-actions">
+            <button id="downloadPostBtn" class="btn-primary btn-glow" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download Post</span>
+            </button>
+
+            <button id="downloadQrBtn" class="btn-secondary" type="button">Download QR</button>
+            <button id="copyLinkBtn" class="btn-secondary" type="button">Copy Link</button>
+            <button id="previewReceiverBtn" class="btn-ghost" type="button">Preview Live</button>
+            <button id="nativeShareBtn" class="btn-ghost hidden" type="button">Share</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-footer">
+        <span class="studio-footer-note">Scanning the QR opens this exact wish on the mountain stage.</span>
+        <span class="studio-brand">vibesloution.tech</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
