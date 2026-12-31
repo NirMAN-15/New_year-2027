@@ -237,6 +237,7 @@ function setDrawerOpen(open) {
   adjustDrawer.classList.toggle('is-open', open);
   adjustDrawer.setAttribute('aria-hidden', String(!open));
   drawerScrim.hidden = !open;
+  body.classList.toggle('drawer-open', open);
   sideToggleBtn.setAttribute('aria-expanded', String(open));
 }
 
